@@ -402,8 +402,7 @@ class BankingAPITester:
             self.log_test("Insufficient Balance Withdrawal", False, "Should reject insufficient balance")
         
         # Test negative withdrawal
-        negative_withdrawal = {"amount": -50.0, "description": "Invalid withdrawal"}
-        response = self.make_request("POST", "/transactions/withdraw", negative_withdrawal, self.user1_token)
+        response = self.make_request("POST", "/transactions/withdraw?amount=-50.0&description=Invalid withdrawal", None, self.user1_token)
         
         if response and response.status_code == 400:
             self.log_test("Negative Withdrawal", True, "Correctly rejected negative withdrawal")
