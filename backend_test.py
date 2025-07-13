@@ -181,7 +181,7 @@ class BankingAPITester:
             data = response.json()
             required_fields = ["id", "email", "full_name", "created_at"]
             if all(field in data for field in required_fields):
-                if data["email"] == "alice.johnson@email.com" and data["full_name"] == "Alice Johnson":
+                if data["email"] == self.user1_email and data["full_name"] == "Alice Johnson":
                     self.log_test("User Profile", True, "Successfully retrieved user profile")
                 else:
                     self.log_test("User Profile", False, "Profile data mismatch", data)
