@@ -65,9 +65,12 @@ class BankingAPITester:
         """Test user registration endpoint"""
         print("\n=== Testing User Registration ===")
         
+        # Use timestamp to ensure unique emails
+        timestamp = int(time.time())
+        
         # Test User 1 Registration
         user1_data = {
-            "email": "alice.johnson@email.com",
+            "email": f"alice.johnson.{timestamp}@email.com",
             "password": "SecurePass123!",
             "full_name": "Alice Johnson",
             "phone": "+1-555-0123"
@@ -78,16 +81,17 @@ class BankingAPITester:
             data = response.json()
             if "access_token" in data and "token_type" in data:
                 self.user1_token = data["access_token"]
+                self.user1_email = user1_data["email"]
                 self.log_test("User 1 Registration", True, "Successfully registered Alice Johnson")
             else:
                 self.log_test("User 1 Registration", False, "Missing token in response", data)
         else:
-            error_msg = response.json() if response else "Connection failed"
+            error_msg = response.json() if response and response.text else "Connection failed"
             self.log_test("User 1 Registration", False, "Registration failed", error_msg)
         
         # Test User 2 Registration
         user2_data = {
-            "email": "bob.smith@email.com",
+            "email": f"bob.smith.{timestamp}@email.com",
             "password": "MyPassword456!",
             "full_name": "Bob Smith",
             "phone": "+1-555-0456"
@@ -98,11 +102,12 @@ class BankingAPITester:
             data = response.json()
             if "access_token" in data and "token_type" in data:
                 self.user2_token = data["access_token"]
+                self.user2_email = user2_data["email"]
                 self.log_test("User 2 Registration", True, "Successfully registered Bob Smith")
             else:
                 self.log_test("User 2 Registration", False, "Missing token in response", data)
         else:
-            error_msg = response.json() if response else "Connection failed"
+            error_msg = response.json() if response and response.text else "Connection failed"
             self.log_test("User 2 Registration", False, "Registration failed", error_msg)
         
         # Test duplicate email registration
