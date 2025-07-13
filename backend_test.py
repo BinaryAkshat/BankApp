@@ -123,9 +123,13 @@ class BankingAPITester:
         """Test user login endpoint"""
         print("\n=== Testing User Login ===")
         
+        if not self.user1_email:
+            self.log_test("Login Setup", False, "No user email available for login test")
+            return
+        
         # Test valid login
         login_data = {
-            "email": "alice.johnson@email.com",
+            "email": self.user1_email,
             "password": "SecurePass123!"
         }
         
@@ -137,12 +141,12 @@ class BankingAPITester:
             else:
                 self.log_test("Valid Login", False, "Missing token in login response", data)
         else:
-            error_msg = response.json() if response else "Connection failed"
+            error_msg = response.json() if response and response.text else "Connection failed"
             self.log_test("Valid Login", False, "Login failed", error_msg)
         
         # Test invalid password
         invalid_login = {
-            "email": "alice.johnson@email.com",
+            "email": self.user1_email,
             "password": "WrongPassword"
         }
         
