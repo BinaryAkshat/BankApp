@@ -266,33 +266,29 @@ async def transfer_money(
     if transfer_data.amount <= 0:
         raise HTTPException(status_code=400, detail="Transfer amount must be positive")
     
-    # Perform atomic transaction
-    async with await client.start_session() as session:
-        async with session.start_transaction():
-            # Deduct from sender
-            await db.accounts.update_one(
-                {"id": sender_account["id"]},
-                {"$inc": {"balance": -transfer_data.amount}},
-                session=session
-            )
-            
-            # Add to receiver
-            await db.accounts.update_one(
-                {"id": receiver_account["id"]},
-                {"$inc": {"balance": transfer_data.amount}},
-                session=session
-            )
-            
-            # Record transaction
-            transaction = Transaction(
-                from_account=sender_account["account_number"],
-                to_account=receiver_account["account_number"],
-                amount=transfer_data.amount,
-                transaction_type="transfer",
-                description=transfer_data.description
-            )
-            
-            await db.transactions.insert_one(transaction.dict(), session=session)
+    # Perform transfer operations (Note: Not atomic without replica set)
+    # Deduct from sender
+    await db.accounts.update_one(
+        {"id": sender_account["id"]},
+        {"$inc": {"balance": -transfer_data.amount}}
+    )
+    
+    # Add to receiver
+    await db.accounts.update_one(
+        {"id": receiver_account["id"]},
+        {"$inc": {"balance": transfer_data.amount}}
+    )
+    
+    # Record transaction
+    transaction = Transaction(
+        from_account=sender_account["account_number"],
+        to_account=receiver_account["account_number"],
+        amount=transfer_data.amount,
+        transaction_type="transfer",
+        description=transfer_data.description
+    )
+    
+    await db.transactions.insert_one(transaction.dict())
     
     return {"message": "Transfer completed successfully", "reference_id": transaction.reference_id}
 
