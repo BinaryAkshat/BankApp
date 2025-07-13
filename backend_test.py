@@ -358,8 +358,7 @@ class BankingAPITester:
             self.log_test("Valid Deposit", False, "Deposit failed", error_msg)
         
         # Test negative deposit
-        negative_deposit = {"amount": -100.0, "description": "Invalid deposit"}
-        response = self.make_request("POST", "/transactions/deposit", negative_deposit, self.user1_token)
+        response = self.make_request("POST", "/transactions/deposit?amount=-100.0&description=Invalid deposit", None, self.user1_token)
         
         if response and response.status_code == 400:
             self.log_test("Negative Deposit", True, "Correctly rejected negative deposit")
