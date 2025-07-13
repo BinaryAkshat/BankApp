@@ -19,6 +19,8 @@ class BankingAPITester:
         self.headers = HEADERS.copy()
         self.user1_token = None
         self.user2_token = None
+        self.user1_email = None
+        self.user2_email = None
         self.user1_account = None
         self.user2_account = None
         self.test_results = []
