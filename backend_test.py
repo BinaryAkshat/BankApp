@@ -58,7 +58,8 @@ class BankingAPITester:
             
             return response
         except requests.exceptions.RequestException as e:
-            return None, str(e)
+            print(f"Request failed: {method} {url} - {str(e)}")
+            return None
     
     def test_user_registration(self):
         """Test user registration endpoint"""
