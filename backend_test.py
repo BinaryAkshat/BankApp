@@ -370,8 +370,7 @@ class BankingAPITester:
         current_balance = response.json()["balance"] if response and response.status_code == 200 else 0
         
         # Test valid withdrawal
-        withdrawal_data = {"amount": 100.0, "description": "ATM withdrawal"}
-        response = self.make_request("POST", "/transactions/withdraw", withdrawal_data, self.user1_token)
+        response = self.make_request("POST", "/transactions/withdraw?amount=100.0&description=ATM withdrawal", None, self.user1_token)
         
         if response and response.status_code == 200:
             data = response.json()
