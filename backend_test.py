@@ -334,8 +334,7 @@ class BankingAPITester:
         initial_balance = response.json()["balance"] if response and response.status_code == 200 else 0
         
         # Test deposit
-        deposit_data = {"amount": 200.0, "description": "Salary deposit"}
-        response = self.make_request("POST", "/transactions/deposit", deposit_data, self.user1_token)
+        response = self.make_request("POST", "/transactions/deposit?amount=200.0&description=Salary deposit", None, self.user1_token)
         
         if response and response.status_code == 200:
             data = response.json()
